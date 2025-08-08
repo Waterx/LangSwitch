@@ -14,10 +14,17 @@ function updateBadge(tabId, url) {
       // 从lr参数中提取语言代码
       let badgeText = '';
       if (lrParam.startsWith('lang_')) {
-        badgeText = lrParam.replace('lang_', '');
-        // 如果是zh-CN或zh-TW这样的格式，只取第一部分
-        if (badgeText.includes('-')) {
-          badgeText = badgeText.split('-')[0];
+        const langCode = lrParam.replace('lang_', '');
+        // 特殊处理中文简体和繁体
+        if (langCode === 'zh-CN') {
+          badgeText = '简';
+        } else if (langCode === 'zh-TW') {
+          badgeText = '繁';
+        } else if (langCode.includes('-')) {
+          // 其他带连字符的语言代码，只取第一部分
+          badgeText = langCode.split('-')[0];
+        } else {
+          badgeText = langCode;
         }
       } else {
         badgeText = lrParam;
