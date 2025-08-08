@@ -98,6 +98,9 @@ function applyLanguageSettings(tab) {
     fixedParams: fixedParams
   });
   
+  // 通知background.js更新徽章
+  chrome.runtime.sendMessage({action: 'updateBadge'});
+  
   // 关闭弹出窗口
   window.close();
 }
@@ -120,6 +123,9 @@ function resetSettings(tab) {
     fixedParams: false,
     autoApply: false
   });
+  
+  // 通知background.js更新徽章
+  chrome.runtime.sendMessage({action: 'updateBadge'});
   
   // 关闭弹出窗口
   window.close();
