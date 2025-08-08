@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "LangSwitch",
+  "version": "1.0",
+  "description": "切换谷歌搜索的语言",
+  "permissions": ["activeTab", "storage", "tabs"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icon16.svg",
+      "48": "images/icon48.svg",
+      "128": "images/icon128.svg"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "images/icon16.svg",
+    "48": "images/icon48.svg",
+    "128": "images/icon128.svg"
+  },
+  "host_permissions": [
+    "*://*.google.com/*",
+    "*://*.google.co.jp/*",
+    "*://*.google.co.uk/*",
+    "*://*.google.fr/*",
+    "*://*.google.de/*",
+    "*://*.google.com.hk/*",
+    "*://*.google.com.tw/*"
+  ]
+}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LangSwitch</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 10px;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      font-size: 16px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    h2 {
+      font-size: 14px;
+      margin-top: 15px;
+      margin-bottom: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #eee;
+    }
+    .language-section {
+      margin-bottom: 15px;
+    }
+    .language-option {
+      display: flex;
+      align-items: center;
+      margin-bottom: 6px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+    }
+    .language-option:hover {
+      background-color: #f0f0f0;
+    }
+    .language-option input {
+      margin-right: 10px;
+    }
+    .language-option label {
+      flex-grow: 1;
+      cursor: pointer;
+    }
+    .footer {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #666;
+      text-align: center;
+      padding-top: 10px;
+      border-top: 1px solid #eee;
+    }
+    .apply-button {
+      display: block;
+      padding: 8px;
+      background-color: #4285F4;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .apply-button:hover {
+      background-color: #3367D6;
+    }
+  </style>
+</head>
+<body>
+  <h1>谷歌搜索语言切换</h1>
+  
+  <div class="language-section">
+    <h2>搜索结果语言 (lr)</h2>
+    <div id="resultLanguageOptions">
+      <div class="language-option">
+        <input type="radio" id="lr-auto" name="lr" value="auto">
+        <label for="lr-auto">自动 (Auto)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="lr-en" name="lr" value="lang_en">
+        <label for="lr-en">英语 (English)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="lr-zh-CN" name="lr" value="lang_zh-CN">
+        <label for="lr-zh-CN">中文 (简体)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="lr-zh-TW" name="lr" value="lang_zh-TW">
+        <label for="lr-zh-TW">中文 (繁體)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="lr-ja" name="lr" value="lang_ja">
+        <label for="lr-ja">日语 (日本語)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="lr-ko" name="lr" value="lang_ko">
+        <label for="lr-ko">韩语 (한국어)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="lr-fr" name="lr" value="lang_fr">
+        <label for="lr-fr">法语 (Français)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="lr-de" name="lr" value="lang_de">
+        <label for="lr-de">德语 (Deutsch)</label>
+      </div>
+    </div>
+  </div>
+  
+  <div class="language-section">
+    <h2>搜索地区 (gl)</h2>
+    <div id="regionOptions">
+      <div class="language-option">
+        <input type="radio" id="gl-auto" name="gl" value="auto">
+        <label for="gl-auto">自动 (Auto)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="gl-us" name="gl" value="us">
+        <label for="gl-us">美国 (United States)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="gl-cn" name="gl" value="cn">
+        <label for="gl-cn">中国 (China)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="gl-hk" name="gl" value="hk">
+        <label for="gl-hk">香港 (Hong Kong)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="gl-tw" name="gl" value="tw">
+        <label for="gl-tw">台湾 (Taiwan)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="gl-jp" name="gl" value="jp">
+        <label for="gl-jp">日本 (Japan)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="gl-kr" name="gl" value="kr">
+        <label for="gl-kr">韩国 (Korea)</label>
+      </div>
+      <div class="language-option">
+        <input type="radio" id="gl-uk" name="gl" value="uk">
+        <label for="gl-uk">英国 (United Kingdom)</label>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 15px; display: flex; align-items: center;">
+    <input type="checkbox" id="fixedParams" style="margin-right: 8px;">
+    <label for="fixedParams">固定参数设置</label>
+  </div>
+
+  <div style="display: flex; gap: 10px; margin-top: 15px;">
+    <button id="applyButton" class="apply-button" style="flex: 2;">应用设置</button>
+    <button id="resetButton" style="flex: 1; background-color: #f44336; color: white; padding: 8px; border: none; border-radius: 4px; cursor: pointer;">重置</button>
+  </div>
+
+  <div class="footer">
+    选择语言后点击应用按钮，固定参数后将一直保持设置
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

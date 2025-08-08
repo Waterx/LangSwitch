@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>LangSwitch 设置</title>
+  <style>
+    body {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    .option-group {
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    .option-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .option-description {
+      color: #666;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #2196F3;
+    }
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+    .language-select {
+      margin-top: 10px;
+      padding: 5px;
+      border-radius: 4px;
+      border: 1px solid #ddd;
+    }
+    .save-button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .save-button:hover {
+      background-color: #45a049;
+    }
+    .status {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 4px;
+      display: none;
+    }
+    .success {
+      background-color: #dff0d8;
+      color: #3c763d;
+    }
+  </style>
+</head>
+<body>
+  <h1>LangSwitch 设置</h1>
+  
+  <div class="option-group">
+    <div class="option-title">自动应用语言偏好</div>
+    <div class="option-description">当打开谷歌搜索页面时，自动应用您选择的语言偏好</div>
+    <label class="switch">
+      <input type="checkbox" id="autoApply">
+      <span class="slider"></span>
+    </label>
+  </div>
+  
+
+  
+  <div class="option-group">
+    <div class="option-title">默认搜索结果语言 (lr)</div>
+    <div class="option-description">选择您希望在谷歌搜索中使用的默认搜索结果语言</div>
+    <select id="defaultLr" class="language-select">
+      <option value="auto">自动 (Auto)</option>
+      <option value="lang_en">英语 (English)</option>
+      <option value="lang_zh-CN">中文 (简体)</option>
+      <option value="lang_zh-TW">中文 (繁體)</option>
+      <option value="lang_ja">日语 (日本語)</option>
+      <option value="lang_ko">韩语 (한国어)</option>
+      <option value="lang_fr">法语 (Français)</option>
+      <option value="lang_de">德语 (Deutsch)</option>
+    </select>
+  </div>
+  
+  <div class="option-group">
+    <div class="option-title">默认搜索地区 (gl)</div>
+    <div class="option-description">选择您希望在谷歌搜索中使用的默认搜索地区</div>
+    <select id="defaultGl" class="language-select">
+      <option value="auto">自动 (Auto)</option>
+      <option value="us">美国 (United States)</option>
+      <option value="cn">中国 (China)</option>
+      <option value="hk">香港 (Hong Kong)</option>
+      <option value="tw">台湾 (Taiwan)</option>
+      <option value="jp">日本 (Japan)</option>
+      <option value="kr">韩国 (Korea)</option>
+      <option value="uk">英国 (United Kingdom)</option>
+    </select>
+  </div>
+  
+  <div style="display: flex; gap: 10px;">
+    <button id="saveButton" class="save-button" style="flex: 2;">保存设置</button>
+    <button id="resetButton" style="flex: 1; background-color: #f44336; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px;">重置设置</button>
+  </div>
+  
+  <div id="status" class="status"></div>
+  
+  <script src="options.js"></script>
+</body>
+</html>
